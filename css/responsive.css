@@ -1,0 +1,51 @@
+@media screen and (max-width:768px){
+   
+ .menu-top-content {
+    text-align: center !important;
+    margin: 10px 0;
+ }
+
+ .top-bar-links ul{
+    text-align: center !important;
+ }
+ .main-menu-header ul li {
+    display: block;
+    width: 100%;
+    background: linear-gradient(rgb(95, 71, 125),rgb(70, 76, 91) 50%);
+    text-align: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    
+ }
+
+.main-menu-header ul li a{
+    color: rgb(231, 234, 237) !important;
+}
+.post-blog .row > div.first-post a{
+   margin-right: 0;
+   margin-bottom: 20px;
+}
+
+.post-blog .row > div.first-post a .blog-posts-inner{
+   right: 0;
+   width: 100%;
+   bottom: 0;
+}
+
+
+
+}
+
+
+@media screen and (max-width:991px){
+   .main-menu-header .navbar-brand {
+    text-align: center;
+    display: block;
+ }
+ .main-menu-header .navbar-brand-expand-md {
+    display: block !important;
+ }
+
+
+
+}

@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>template with bootstrap</title>
+   <link rel="stylesheet" href="./css/bootstrap-reboot.min.css">
+   <link rel="stylesheet" href="./css/bootstrap.rtl.css">
+  
+   <link rel="stylesheet" href="./css/owl.carousel.min.css">
+   <link rel="stylesheet" href="./css/responsive.css">
+   <link rel="stylesheet" href="./css/style.css">
+   <style>
+      #player-container {
+         position: relative;
+         top: 50%;
+         right: 0;
+         left: 0;
+         width: 430px;
+         height: 100px;
+         margin: -4px auto;
+         direction: ltr;
+      }
+
+      #player-bg-artwork {
+         position: relative;
+         top: 92px;
+         right: 0px;
+         bottom: -30px;
+         left: 0px;
+         background-image: url("https://raw.githubusercontent.com/himalayasingh/music-player-1/master/img/_1.jpg");
+         background-repeat: no-repeat;
+         background-size: cover;
+         background-position: 50%;
+         filter: blur(40px);
+         -webkit-filter: blur(40px);
+         z-index: 1;
+      }
+
+      #player-bg-layer {
+         position: relative;
+         top: 0;
+         right: 0;
+         bottom: 0;
+         left: 0;
+         background-color: #fff;
+         opacity: 0.5;
+         z-index: 2;
+      }
+
+      #player {
+         position: relative;
+         height: 100%;
+         z-index: 3;
+      }
+
+      #player-track {
+         position: relative;
+         top: 0;
+         right: 15px;
+         left: 15px;
+         padding: 13px 22px 10px 184px;
+         background-color: #fff7f7;
+         border-radius: 15px 15px 0 0;
+         transition: 0.3s ease top;
+         z-index: 1;
+      }
+
+      #player-track.active {
+         top: -92px;
+      }
+
+      #album-name {
+         color: #54576f;
+         font-size: 17px;
+         font-weight: bold;
+      }
+
+      #track-name {
+         color: #acaebd;
+         font-size: 13px;
+         margin: 2px 0 13px 0;
+      }
+
+      #track-time {
+         height: 12px;
+         margin-bottom: 3px;
+         overflow: hidden;
+      }
+
+      #current-time {
+         float: left;
+      }
+
+      #track-length {
+         float: right;
+      }
+
+      #current-time,
+      #track-length {
+         color: transparent;
+         font-size: 11px;
+         background-color: #ffe8ee;
+         border-radius: 10px;
+         transition: 0.3s ease all;
+      }
+
+      #track-time.active #current-time,
+      #track-time.active #track-length {
+         color: #f86d92;
+         background-color: transparent;
+      }
+
+      #seek-bar-container,
+      #seek-bar {
+         position: relative;
+         height: 4px;
+         border-radius: 4px;
+      }
+
+      #seek-bar-container {
+         background-color: #ffe8ee;
+         cursor: pointer;
+      }
+
+      #seek-time {
+         position: absolute;
+         top: -29px;
+         color: #fff;
+         font-size: 12px;
+         white-space: pre;
+         padding: 5px 6px;
+         border-radius: 4px;
+         display: none;
+      }
+
+      #s-hover {
+         position: absolute;
+         top: 0;
+         bottom: 0;
+         left: 0;
+         opacity: 0.2;
+         z-index: 2;
+      }
+
+      #seek-time,
+      #s-hover {
+         background-color: #3b3d50;
+      }
+
+      #seek-bar {
+         content: "";
+         position: absolute;
+         top: 0;
+         bottom: 0;
+         left: 0;
+         width: 0;
+         background-color: #fd6d94;
+         transition: 0.2s ease width;
+         z-index: 1;
+      }
+
+      #player-content {
+         position: relative;
+         height: 100%;
+         background-color: #fff;
+         box-shadow: 0 30px 80px #656565;
+         border-radius: 15px;
+         z-index: 2;
+      }
+
+      #album-art {
+         position: absolute;
+         top: -40px;
+         width: 115px;
+         height: 115px;
+         margin-left: 40px;
+         transform: rotateZ(0);
+         transition: 0.3s ease all;
+         box-shadow: 0 0 0 10px #fff;
+         border-radius: 50%;
+         overflow: hidden;
+      }
+
+      #album-art.active {
+         top: -60px;
+         box-shadow: 0 0 0 4px #fff7f7, 0 30px 50px -15px #afb7c1;
+      }
+
+      #album-art:before {
+         content: "";
+         position: absolute;
+         top: 50%;
+         right: 0;
+         left: 0;
+         width: 20px;
+         height: 20px;
+         margin: -10px auto 0 auto;
+         background-color: #d6dee7;
+         border-radius: 50%;
+         box-shadow: inset 0 0 0 2px #fff;
+         z-index: 2;
+      }
+
+      #album-art img {
+         display: block;
+         position: absolute;
+         top: 0;
+         left: 0;
+         width: 100%;
+         height: 100%;
+         opacity: 0;
+         z-index: -1;
+      }
+
+      #album-art img.active {
+         opacity: 1;
+         z-index: 1;
+      }
+
+      #album-art.active img.active {
+         z-index: 1;
+         -webkit-animation: rotateAlbumArt 3s linear 0s infinite forwards;
+         animation: rotateAlbumArt 3s linear 0s infinite forwards;
+      }
+
+      @-webkit-keyframes rotateAlbumArt {
+         0% {
+            transform: rotateZ(0);
+         }
+
+         100% {
+            transform: rotateZ(360deg);
+         }
+      }
+
+      @keyframes rotateAlbumArt {
+         0% {
+            transform: rotateZ(0);
+         }
+
+         100% {
+            transform: rotateZ(360deg);
+         }
+      }
+
+      #buffer-box {
+         position: absolute;
+         top: 50%;
+         right: 0;
+         left: 0;
+         height: 13px;
+         color: #1f1f1f;
+         font-size: 13px;
+         font-family: Helvetica;
+         text-align: center;
+         font-weight: bold;
+         line-height: 1;
+         padding: 6px;
+         margin: -12px auto 0 auto;
+         background-color: rgba(255, 255, 255, 0.19);
+         opacity: 0;
+         z-index: 2;
+      }
+
+      #album-art img,
+      #buffer-box {
+         transition: 0.1s linear all;
+      }
+
+      #album-art.buffering img {
+         opacity: 0.25;
+      }
+
+      #album-art.buffering img.active {
+         opacity: 0.8;
+         filter: blur(2px);
+         -webkit-filter: blur(2px);
+      }
+
+      #album-art.buffering #buffer-box {
+         opacity: 1;
+      }
+
+      #player-controls {
+         width: 250px;
+         height: 100%;
+         margin: 0 5px 0 141px;
+         float: right;
+         overflow: hidden;
+      }
+
+      .control {
+         width: 33.333%;
+         float: left;
+         padding: 12px 0;
+      }
+
+      .button {
+         width: 26px;
+         height: 26px;
+         padding: 25px;
+         background-color: #fff;
+         border-radius: 6px;
+         cursor: pointer;
+      }
+
+      .button i {
+         display: block;
+         color: #d6dee7;
+         font-size: 26px;
+         text-align: center;
+         line-height: 1;
+      }
+
+      .button,
+      .button i {
+         transition: 0.2s ease all;
+      }
+
+      .button:hover {
+         background-color: #d6d6de;
+      }
+
+      .button:hover i {
+         color: #fff;
+      }
+   </style>
+</head>
+
+<body>
+
+   <header class="header-main">
+      <div class="alert notification-alert alert-dismissible fade show d-none d-md-block" role="alert">
+
+
+         <div class="notification-bar">
+            <div class="container">
+               <div class="row">
+                  <div class="content-notification">
+                     <div class="close-notification">
+                        <a href="#" data-bs-dismiss="alert" aria-label="Close">
+                           <i class="fa fa-window-close"></i>
+                        </a>
+                        <p>شب یلدای امسال ممکن از هم فاصله داشته باشیم ولی دل هامون مثل همیشه پیش همه ..</p>
+
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+
+      </div>
+
+
+      <div class="menu-top">
+         <div class="container">
+            <div class="row">
+               <div class="col-12 col-md-6  col-lg-6">
+                  <div class="menu-top-content">
+                     <ul>
+                        <li><a href="">صفحه اصلی </a></li>
+                        <li><a href="">دوره های اموزشی</a></li>
+                        <li><a href="">اموزش های رایگان</a></li>
+                     </ul>
+                  </div>
+               </div>
+               <div class="col-12 col-md-6  col-lg-6">
+                  <div class="top-bar-links">
+                     <ul>
+                        <li><a href="tel:09354431676">09354431676<i class="fa fa-phone"></i></a></li>
+                        <li><a href="mailto:javadattar1364@gmail.com">javad@gmail.com<i class="fa fa-envelope"></i></a>
+                        </li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+
+      <div class="main-menu-header">
+         <div class="container">
+            <nav class="navbar navbar-expand-lg">
+               
+                  <a class="navbar-brand" a href="#">
+                     <img src="./images/logo.jpg" alt="logo" width="40" height="40" style="border-radius: 50%;">
+                  </a>
+                  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-menu"
+                     aria-controls="main-menu" aria-expanded="false" aria-label="Toggle navigation">
+                     <span class="navbar-toggler-icon"></span>
+                  </button>
+                  <div class="collapse navbar-collapse" id="main-menu">
+
+                     <ul class="navbar-nav me-auto">
+                        <li><a href="">صفحه اصلی</a></li>
+                        <li><a href="">آموزش وردپرس</a></li>
+                        <li><a href="">طراحی قالب</a></li>
+                        <li class="menu-item-has-children"><a href="">اموزش های رایگان</a>
+                           <ul>
+                              <li><a href="">اموزش های طراحی قالب</a></li>
+                              <li><a href="">اموزش های پنل کاربری</a></li>
+                              <li><a href="">کدهای وردپرس</a></li>
+                           </ul>
+
+
+                        </li>
+                     </ul>
+                     <span class="navbar-brand">
+                        <a href="" class="top-bar-cart">
+                           <i class="fa fa-shopping-basket"></i>
+                           <span>0</span>
+                        </a>
+                        <a href="" class="register-login">
+                           <i class="fa fa-user"></i>
+                           <span class="first">ورود | ثبت نام</span>
+                        </a>
+                     </span>
+                  </div>
+               
+            </nav>
+         </div>
+      </div>
+   </header>
+
+
+   <main class="main-content mt-5">
+      <div class="container">
+         <div class="row">
+
+            <div class="col-12 col-md-12 col-lg-3 d-none d-md-block">
+               <aside class="sidebar-home" id="sidebar1">
+                  <div class="widget">
+                     <h5 class="widget-title">تبلیغات</h5>
+                     <div class="text-widget">
+                        <p>
+                           <img src="./images/w1.jpg" width="200" height="150" alt="">
+                        </p>
+                     </div>
+                  </div>
+
+
+                  <div class="tabs-post-sidebar">
+                     <nav class="nav nav-pills nav-fill" id="pills-tab" role="tablist">
+                        <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                           <li class="nav-item" role="presentation">
+                              <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill"
+                                 data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home"
+                                 aria-selected="true">محبوب</button>
+                           </li>
+                           <li class="nav-item" role="presentation">
+                              <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill"
+                                 data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile"
+                                 aria-selected="false">جدید</button>
+                           </li>
+                           <li class="nav-item" role="presentation">
+                              <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill"
+                                 data-bs-target="#pill-content" type="button" role="tab" aria-controls="pills-contact"
+                                 aria-selected="false">دیدگاه</button>
+                           </li>
+
+                        </ul>
+                     </nav>
+                     <div class="tab-content" id="pills-tabContent">
+                        <div class="tab-pane fade show active" id="pills-home" role="tabpanel"
+                           aria-labelledby="pills-home-tab" tabindex="0">
+                           <ul>
+                              <li>
+                                 <div class="media">
+                                    <img src="./images/w2.jpg" width="100" alt="">
+                                    <div class="post-new-title">
+                                       <h5>اموزش نصب وردپرس</h5>
+                                    </div>
+                                 </div>
+                              </li>
+
+                              <li>
+                                 <div class="media">
+                                    <img src="./images/w3.jpg" width="100" alt="">
+                                    <div class="post-new-title">
+                                       <h5>اموزش طراحی گرافیک</h5>
+                                    </div>
+                                 </div>
+                              </li>
+
+                              <li>
+                                 <div class="media">
+                                    <img src="./images/w2.jpg" width="100" alt="">
+                                    <div class="post-new-title">
+                                       <h5>اموزش نصب وردپرس</h5>
+                                    </div>
+                                 </div>
+                              </li>
+
+                              <li>
+                                 <div class="media">
+                                    <img src="./images/w4.jpg" width="100" alt="">
+                                    <div class="post-new-title">
+                                       <h5>اموزش طراحی سایت</h5>
+                                    </div>
+                                 </div>
+                              </li>
+
+                           </ul>
+                        </div>
+                        <div class="tab-pane fade" id="pills-profile" role="tabpanel"
+                           aria-labelledby="pills-profile-tab" tabindex="0">
+                           <div class="sidebar-widget-content">
+                              <ul>
+                                 <li>
+                                    <div class="widget-thumb">
+                                       <a href="#">
+                                          <img src="./images/w2.jpg" width="150">
+                                       </a>
+                                    </div>
+                                    <div class="widget-title-content">
+                                       <h5>آموزش نصب نرم افزار</h5>
+                                    </div>
+                                    <div class="widget-excerpt">
+                                       <p>می توانید دانسته های خود را افزایش دهید</p>
+                                    </div>
+                                    <div class="widget-meta">
+                                       <span class="datetime-meta">1399/08/01</span>
+                                    </div>
+                                 </li>
+                              </ul>
+                           </div>
+                        </div>
+                        <div class="tab-pane fade" id="pills-profile" role="tabpanel"
+                           aria-labelledby="pills-profile-tab" tabindex="0">
+                           <div class="sidebar-widget-content">
+                              <ul>
+                                 <li>
+                                    <div class="widget-thumb">
+                                       <a href="#">
+                                          <img src="./images/w2.jpg" width="150">
+                                       </a>
+                                    </div>
+                                    <div class="widget-title-content">
+                                       <h5>آموزش نصب نرم افزار</h5>
+                                    </div>
+                                    <div class="widget-excerpt">
+                                       <p>می توانید دانسته های خود را افزایش دهید</p>
+                                    </div>
+                                    <div class="widget-meta">
+                                       <span class="datetime-meta">1399/08/01</span>
+                                    </div>
+                                 </li>
+                              </ul>
+                           </div>
+                        </div>
+                        <div class="tab-pane fade" id="pill-content" role="tabpanel"
+                           aria-labelledby="pills-disabled-tab" tabindex="0">
+                           <div class="aside-comment-content">
+                              <ul>
+                                 <li>
+                                    <div class="aside-comment-avatar">
+                                       <img src="./images/i2.jpg" width="120" alt="">
+                                    </div>
+                                    <div class="aside-comment-name">
+                                       <a href="#">
+
+                                          <span class="comment-author">جوادعطار</span>
+
+                                       </a>
+                                    </div>
+                                 </li>
+                              </ul>
+                           </div>
+                        </div>
+                     </div>
+
+
+                  </div>
+
+
+                  <div class="widget-post-box">
+                     <div class="widget">
+                        <h5 class="widget-title">آخرین مطلب</h5>
+
+                        <div class="tab-content-posts">
+                           <div class="tab-pane fade show active" id="pills-home" role="tabpanel"
+                              aria-labelledby="pills-home-tab" tabindex="0">
+                              <ul>
+                                 <li>
+                                    <div class="media">
+                                       <img src="./images/w2.jpg" width="100" alt="">
+                                       <div class="post-new-title">
+                                          <h5>اموزش نصب وردپرس</h5>
+                                       </div>
+                                    </div>
+                                 </li>
+
+                                 <li>
+                                    <div class="media">
+                                       <img src="./images/w3.jpg" width="100" alt="">
+                                       <div class="post-new-title">
+                                          <h5>اموزش طراحی گرافیک</h5>
+                                       </div>
+                                    </div>
+                                 </li>
+
+                                 <li>
+                                    <div class="media">
+                                       <img src="./images/w2.jpg" width="100" alt="">
+                                       <div class="post-new-title">
+                                          <h5>اموزش نصب وردپرس</h5>
+                                       </div>
+                                    </div>
+                                 </li>
+
+                                 <li>
+                                    <div class="media">
+                                       <img src="./images/w4.jpg" width="100" alt="">
+                                       <div class="post-new-title">
+                                          <h5>اموزش طراحی سایت</h5>
+                                       </div>
+                                    </div>
+                                 </li>
+
+                              </ul>
+                           </div>
+                        </div>
+
+
+
+
+
+
+                     </div>
+                  </div>
+
+
+
+               </aside>
+            </div><!--col-3-->
+
+            <div class="col-12 col-md-12 col-lg-9">
+               <div class="main-search-box">
+                  <div class="input-group mb-3 input-group-lg">
+                     <input type="text" class="form-control" placeholder="چی میخای یاد بگیری؟"
+                        aria-label="Recipient’s username" aria-describedby="button-addon2">
+                     <button class="btn btn-primary" type="button" id="button-addon2">جستجو</button>
+                  </div>
+
+               </div>
+
+               <!--slider  start-->
+               <section class="main-slider">
+                  <div class="slider owl-carousel owl-theme">
+                     <div class="item">
+                        <img src="./images/s3.jpg">
+                     </div>
+                     <div class="item">
+                        <img src="./images/s1.jpg">
+                     </div>
+
+                  </div>
+               </section>
+
+
+               <!--slider end-->
+               <!--content main box start-->
+               <section class="content-main-box mt-4 p-4 mb-4">
+                  <header class="content-main-title">
+                     <span class="icon-content">
+                        <i class="fa fa-bookmark"></i>
+                        <h2 class="d-inline">آخرین مقالات</h2>
+                        <p class="float-end d-inline">
+                           <a href=""><i class="fa fa-plus"></i>مشاهده همه</a>
+                        </p>
+                     </span>
+                  </header>
+
+                  <div class="row">
+                     <div class="col-12 col-sm-6 col-md-6  col-lg-4 mn-3">
+                        <article class="post-box">
+                           <header class="post-header">
+                              <figure class="post-image">
+                                 <img src="./images/p1.jpg" width="800" height="300" alt="">
+                              </figure>
+                           </header>
+                           <div class="post-content">
+                              <div class="post-entry">
+                                 <span class="category">مقالات</span>
+                                 <h2 class="entry-title">
+                                    مناظر شگفت انگیز
+                                 </h2>
+                              </div>
+                              <div class="post-excerpt">
+                                 طبیعت اهام بخش انسان برای زندگی و زندگی افرینی است
+                              </div>
+                              <div class="post-more">
+                                 <a href="">بیشتر بدانید</a>
+                              </div>
+                           </div>
+                        </article>
+
+                     </div>
+
+                     <div class="col-12 col-sm-6 col-md-6  col-lg-4 mn-3">
+                        <article class="post-box">
+                           <header class="post-header">
+                              <figure class="post-image">
+                                 <img src="./images/p1.jpg" width="800" height="300" alt="">
+                              </figure>
+                           </header>
+                           <div class="post-content">
+                              <div class="post-entry">
+                                 <span class="category">مقالات</span>
+                                 <h2 class="entry-title">
+                                    مناظر شگفت انگیز
+                                 </h2>
+                              </div>
+                              <div class="post-excerpt">
+                                 طبیعت اهام بخش انسان برای زندگی و زندگی افرینی است
+                              </div>
+                              <div class="post-more">
+                                 <a href="">بیشتر بدانید</a>
+                              </div>
+                           </div>
+                        </article>
+
+                     </div>
+
+                     <div class="col-12 col-sm-6 col-md-6  col-lg-4 mn-3">
+                        <article class="post-box">
+                           <header class="post-header">
+                              <figure class="post-image">
+                                 <img src="./images/p5.jpg" width="800" height="300" alt="">
+                              </figure>
+                           </header>
+                           <div class="post-content">
+                              <div class="post-entry">
+                                 <span class="category">مقالات</span>
+                                 <h2 class="entry-title">
+                                    مناظر شگفت انگیز
+                                 </h2>
+                              </div>
+                              <div class="post-excerpt">
+                                 طبیعت اهام بخش انسان برای زندگی و زندگی افرینی است
+                              </div>
+                              <div class="post-more">
+                                 <a href="">بیشتر بدانید</a>
+                              </div>
+                           </div>
+                        </article>
+
+                     </div>
+
+                     <div class="col-12 col-sm-6 col-md-6  col-lg-4">
+                        <article class="post-box">
+                           <header class="post-header">
+                              <figure class="post-image">
+                                 <img src="./images/p4.jpg" width="800" height="300" alt="">
+                              </figure>
+                           </header>
+                           <div class="post-content">
+                              <div class="post-entry">
+                                 <span class="category">مقالات</span>
+                                 <h2 class="entry-title">
+                                    مناظر شگفت انگیز
+                                 </h2>
+                              </div>
+                              <div class="post-excerpt">
+                                 طبیعت اهام بخش انسان برای زندگی و زندگی افرینی است
+                              </div>
+                              <div class="post-more">
+                                 <a href="">بیشتر بدانید</a>
+                              </div>
+                           </div>
+                        </article>
+
+                     </div>
+
+                     <div class="col-12 col-sm-6 col-md-6  col-lg-4">
+                        <article class="post-box">
+                           <header class="post-header">
+                              <figure class="post-image">
+                                 <img src="./images/p3.jpg" width="800" height="300" alt="">
+                              </figure>
+                           </header>
+                           <div class="post-content">
+                              <div class="post-entry">
+                                 <span class="category">مقالات</span>
+                                 <h2 class="entry-title">
+                                    مناظر شگفت انگیز
+                                 </h2>
+                              </div>
+                              <div class="post-excerpt">
+                                 طبیعت اهام بخش انسان برای زندگی و زندگی افرینی است
+                              </div>
+                              <div class="post-more">
+                                 <a href="">بیشتر بدانید</a>
+                              </div>
+                           </div>
+                        </article>
+
+                     </div>
+
+                     <div class="col-12 col-sm-6 col-md-6  col-lg-4">
+                        <article class="post-box">
+                           <header class="post-header">
+                              <figure class="post-image">
+                                 <img src="./images/p2.jpg" width="700" height="290" alt="">
+                              </figure>
+                           </header>
+                           <div class="post-content">
+                              <div class="post-entry">
+                                 <span class="category">مقالات</span>
+                                 <h2 class="entry-title">
+                                    مناظر شگفت انگیز
+                                 </h2>
+                              </div>
+                              <div class="post-excerpt">
+                                 طبیعت اهام بخش انسان برای زندگی و زندگی افرینی است
+                              </div>
+                              <div class="post-more">
+                                 <a href="">بیشتر بدانید</a>
+                              </div>
+                           </div>
+                        </article>
+
+                     </div>
+
+
+
+
+                  </div><!--row-->
+
+               </section>
+
+               <section class="slider-box-item">
+                  <header class="slider-box-item-title  text-center mb-4">
+                     <h2 class="d-inline">آموزش های رایگان</h2>
+                     <div class="border-des">
+                        <span>مقالات ما را بری رسیدن به موفقیت دنبال کنید</span>
+                     </div>
+                  </header>
+
+                  <div class="main-content-box-slider owl-carousel  owl-theme">
+                     <div class="item">
+                        <article class="post-item">
+                           <header>
+                              <div class="post-image">
+                                 <figure>
+                                    <img src="./images/m1.jpg" alt="">
+                                 </figure>
+                              </div>
+                           </header>
+                           <div class="post-title">
+                              <h3>
+                                 <a href="#">آموزش لینک دار کردن خودکار کلمات</a>
+                              </h3>
+                           </div>
+                        </article>
+                     </div>
+                  </div>
+
+
+
+               </section>
+
+               <section class="microphone-box mb-4 mt-4">
+                  <header class="slider-box-item-title  text-center mb-4">
+                     <h2 class="d-inline">از رادیو بشنوید</h2>
+                     <div class="border-des">
+                        <span><i class="fa fa-microphone"></i></span>
+                     </div>
+                  </header>
+               <div class="container">
+                   <div class="row">
+                     <div class="col-12 col-md-4 mt-8">
+                         <div class="image-microphone  text-center">
+                        <h6 class="mb-2">10 راز مهم برای استفاده از وردپرس</h6>
+                        <img src="./images/m1.jpg"  alt="">
+                     </div>
+                     </div>
+                     <div class="col-12 col-md-8" style="margin-bottom: 150px;">
+                        <div id="player-bg-artwork"></div>
+                     <div id="player-bg-layer"></div>
+                     <div id="player-container">
+                        <div id="player">
+                           <div id="player-track">
+                              <div id="album-name"></div>
+                              <div id="track-name"></div>
+                              <div id="track-time">
+                                 <div id="current-time"></div>
+                                 <div id="track-length"></div>
+                              </div>
+                              <div id="seek-bar-container">
+                                 <div id="seek-time"></div>
+                                 <div id="s-hover"></div>
+                                 <div id="seek-bar"></div>
+                              </div>
+                           </div>
+                           <div id="player-content">
+                              <div id="album-art">
+                                 <img src="https://singhimalaya.github.io/Codepen/assets/img/album-arts/1.jpg"
+                                    class="active" id="_1" />
+                                 <img src="https://singhimalaya.github.io/Codepen/assets/img/album-arts/2.jpg"
+                                    id="_2" />
+                                 <img src="https://singhimalaya.github.io/Codepen/assets/img/album-arts/3.jpg"
+                                    id="_3" />
+                                 <img src="https://singhimalaya.github.io/Codepen/assets/img/album-arts/4.jpg"
+                                    id="_4" />
+                                 <img src="https://singhimalaya.github.io/Codepen/assets/img/album-arts/5.jpg"
+                                    id="_5" />
+                                 <div id="buffer-box">Buffering ...</div>
+                              </div>
+                              <div id="player-controls">
+                                 <div class="control">
+                                    <div class="button" id="play-previous">
+                                       <i class="fa fa-backward"></i>
+                                    </div>
+                                 </div>
+                                 <div class="control">
+                                    <div class="button" id="play-pause-button">
+                                       <i class="fa fa-play"></i>
+                                    </div>
+                                 </div>
+                                 <div class="control">
+                                    <div class="button" id="play-next">
+                                       <i class="fa fa-forward"></i>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                     </div>
+                   </div>
+               </div>
+                             
+
+               </section>
+
+
+            </div><!--col-9-->
+
+         </div>
+      </div>
+
+      <section class="main-content-video-list">
+         <div class="container">
+            <header>
+               <div class="text-center head-text-video">
+                  <h6>مشاهده ویدئو های ما</h6>
+                  <p>از این آموزش های رایگان ما لذت ببرید</p>
+               </div>
+
+            </header>
+            <div class="d-flex">
+               <div class="row">
+                  <div class="col-12 col-md-12 col-lg-7">
+                     <div class="tab-content" id="v-pills-tabContent">
+                        <div class="tab-pane fade show active" id="v-pills-home" role="tabpanel"
+                           aria-labelledby="v-pills-home-tab" tabindex="0">
+                           <video class="video-player-tab" controls>
+                              <source src="./images/1.mp4">
+
+                           </video>
+                        </div>
+                        <div class="tab-pane fade" id="v-pills-profile" role="tabpanel"
+                           aria-labelledby="v-pills-profile-tab" tabindex="0">
+                           <video class="video-player-tab" controls>
+                              <source src="./images/1.mp4" width="150">
+                           </video>
+                        </div>
+
+
+                     </div>
+                  </div>
+                  <div class="col-12 col-md-12 col-lg-5 ">
+                     <div class="custom-video-list-tabs">
+                        <div class="nav flex-column nav-pills me-3" id="v-pills-tab" role="tablist"
+                           aria-orientation="vertical">
+                           <button class="nav-link active" id="v-pills-home-tab" data-bs-toggle="pill"
+                              data-bs-target="#v-pills-home" type="button" role="tab" aria-controls="v-pills-home"
+                              aria-selected="true">
+                              <div class="d-flex flex-row bd-highlight mb-3">
+                                 <div class="p-2 bd-highlight">
+                                    <img src="./images/p2.jpg">
+                                 </div>
+                                 <div class="p-2  bd-highlight">
+                                    <h4>ما از موفقیت هایمان می گوییم</h4>
+                                    <span><i class="fa fa-clock"></i>20 آبان 1404</span>
+                                 </div>
+                              </div>
+                           </button>
+                           <button class="nav-link" id="v-pills-profile-tab" data-bs-toggle="pill"
+                              data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile"
+                              aria-selected="false">
+                              <div class="d-flex flex-row bd-highlight mb-3">
+                                 <div class="p-2 bd-highlight">
+                                    <img src="./images/p2.jpg">
+                                 </div>
+                                 <div class="p-2  bd-highlight">
+                                    <h4>ما از موفقیت هایمان می گوییم</h4>
+                                    <span><i class="fa fa-clock"></i>20 آبان 1404</span>
+                                 </div>
+                              </div>
+                           </button>
+                           <button class="nav-link" id="v-pills-profile-tab" data-bs-toggle="pill"
+                              data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile"
+                              aria-selected="false">
+                              <div class="d-flex flex-row bd-highlight mb-3">
+                                 <div class="p-2 bd-highlight">
+                                    <img src="./images/p2.jpg">
+                                 </div>
+                                 <div class="p-2  bd-highlight">
+                                    <h4>ما از موفقیت هایمان می گوییم</h4>
+                                    <span><i class="fa fa-clock"></i>20 آبان 1404</span>
+                                 </div>
+                              </div>
+                           </button>
+
+                        </div>
+                     </div>
+
+                  </div>
+               </div>
+
+
+            </div>
+
+         </div>
+      </section>
+
+      <!--post blog-->
+      <section class="post-blog">
+         <div class="container">
+            <header class="slider-box-item-title text-center  mb-4">
+               <h2 class="d-inline">مطالب ویژه وبلاگ سایت</h2>
+               <div class="border-des">
+                  <span class="fa fa-microphone"></span>
+               </div>
+            </header>
+            <div class="row">
+               <div class="col-lg-8  col-md-9  col-sm-12 first-post mb-3">
+                  <a href="#">
+                     <figure>
+                        <img src="./images/b1.jpg" width="300" alt="">
+
+                     </figure>
+                     <div class="blog-posts-inner">
+                        <div class="category">
+                           <ul>
+                              <li>مقالات</li>
+                           </ul>
+                        </div>
+                        <h2>ویژگی های پنهان در کتابخانه چند رسانه ای وردپرس</h2>
+                     </div>
+                  </a>
+               </div>
+               <div class="col-lg-4  col-md-3  col-sm-12  last-post">
+                  <a href="#">
+                     <figure>
+                        <img src="./images/b2.jpg" width="300" alt="">
+
+                     </figure>
+                     <div class="blog-posts-inner">
+                        <div class="category">
+                           <ul>
+                              <li>مقالات</li>
+                           </ul>
+                        </div>
+                        <h2>چگونه می توان رتبه الکسای سایت را تغییر داد</h2>
+                     </div>
+                  </a>
+
+                  <a href="#">
+                     <figure>
+                        <img src="./images/b3.jpg" width="300" alt="">
+
+                     </figure>
+                     <div class="blog-posts-inner">
+                        <div class="category">
+                           <ul>
+                              <li>مقالات</li>
+                           </ul>
+                        </div>
+                        <h2>افزودن دکمه تماس در سایت وردپرس</h2>
+                     </div>
+                  </a>
+               </div>
+            </div>
+
+         </div>
+
+      </section>
+
+      <!--comment slider-->
+
+      <section class="main-comment">
+         <header class="slider-box-item-title text-center  mb-4">
+            <h2 class="d-inline">نظرت مشتران عزیز</h2>
+            <div class="border-des">
+               <span class="fa fa-microphone"></span>
+            </div>
+         </header>
+
+        <div class="container">
+           <div class="main-slider-comment owl-carousel owl-theme">
+            <div class="item">
+               <div class="commnet-slider-box">
+
+                  <div class="comment-slider-content">
+                     <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است
+                        چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی
+                        مورد نیاز</p>
+                  </div>
+                  <div class="row">
+                     <div class="col-8">
+                         <div class="d-flex flex-row bd-highlight mb-3">
+                           <div class="p-2 bd-highlight">
+                              <div class="comment-slider-avatar">
+                                 <img src="./images/c1.jpg" alt="">
+                              </div>
+                           </div>
+                           <div class="p-2 bd-highlight">
+                              <div class="comment-slider-author">
+                                   <h5>نام مشتری</h5>
+                                   <span>عنوان مشتری</span>
+                              </div>
+                           </div>
+                          
+                         </div>
+                     </div>
+                     <div class="col-4">
+                         <div class="click-video">
+                           <a href="">
+                              <i class="fa fa-play-circle"></i>
+                              <p>مشاهده ویدئو</p>
+
+
+                           </a>
+                         </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+
+
+         </div>
+
+        </div>
+
+      </section>
+
+   <!---banner row image start-->
+ <section  class="ads-banner-box">
+     <div class="container">
+        <div class="row   banner-row-image">
+          <div class="col-12 col-md-6">
+              <a href="">
+                 <img src="./images/m1.jpg">
+              </a>
+          </div>
+          <div class="col-12 col-md-6">
+              <a href="">
+                 <img src="./images/s2.jpg">
+              </a>
+          </div>
+        </div>
+        <div class="row">
+            <div class="col-12 col-md-4">
+               <div class="ads-banner-hover">
+                  <a href=""  class="cat-item"  style="background-image: url('./images/s3.jpg');">
+                  <div class="inner-des">
+                       <div>
+                          <img src="./images/ch.png"   width="32"  height="32">
+                           <p class="cat-name">اموزش برای نوجوانان</p>
+                        </div>
+                        <p class="cat-des">
+                           لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه درصد گذشته حال و آینده، شناخت فراوان جامعه و متخصصان را می طلبد، تا با نرم افزارها شناخت بیشتری را برای طراحان رایانه ای علی الخصوص طراحان خلاقی، و فرهنگ پیشرو در زبان فارسی ایجاد کرد، در این صورت می توان امید داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایان رسد و زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی اساسا مورد استفاده قرار گیرد.
+                        </p>
+                  </div>
+                  </a>
+               </div>
+            </div>
+
+
+              <div class="col-12 col-md-4">
+               <div class="ads-banner-hover">
+                  <a href=""  class="cat-item"  style="background-image: url('./images/s3.jpg');">
+                  <div class="inner-des">
+                       <div>
+                          <img src="./images/ch.png"   width="32"  height="32">
+                           <p class="cat-name">آموزش سئو</p>
+                        </div>
+                        <p class="cat-des">
+                           لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه درصد گذشته حال و آینده، شناخت فراوان جامعه و متخصصان را می طلبد، تا با نرم افزارها شناخت بیشتری را برای طراحان رایانه ای علی الخصوص طراحان خلاقی، و فرهنگ پیشرو در زبان فارسی ایجاد کرد، در این صورت می توان امید داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایان رسد و زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی اساسا مورد استفاده قرار گیرد.
+                        </p>
+                  </div>
+                  </a>
+               </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+               <div class="ads-banner-hover">
+                  <a href=""  class="cat-item"  style="background-image: url('./images/s3.jpg');">
+                  <div class="inner-des">
+                       <div>
+                          <img src="./images/ch.png"   width="32"  height="32">
+                           <p class="cat-name">آموزش سئو</p>
+                        </div>
+                        <p class="cat-des">
+                           لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه درصد گذشته حال و آینده، شناخت فراوان جامعه و متخصصان را می طلبد، تا با نرم افزارها شناخت بیشتری را برای طراحان رایانه ای علی الخصوص طراحان خلاقی، و فرهنگ پیشرو در زبان فارسی ایجاد کرد، در این صورت می توان امید داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایان رسد و زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی اساسا مورد استفاده قرار گیرد.
+                        </p>
+                  </div>
+                  </a>
+               </div>
+            </div>
+
+
+
+        </div>
+     </div>
+ </section>
+
+   </main>
+
+
+<!--footer-->
+
+<footer  class="main-footer">
+  <div class="container">
+    <div class="row">
+       <div class="col-12 col-md-2">
+          <div class="footer-info text-center">
+             <p><img src="./images/logo.jpg"  width="96"  height="96"></p>
+             
+             <p>تاریخ غنی ما پایه و اساس ارزشهای ما است به ما بپیوندید تا تجربه افزایش دهید</p>
+          </div>
+       </div>
+       <div class="col-6 col-md-2">
+         <div class="footer-menu">
+            <h4>شرکت</h4>
+            <div class="footer-content-menu">
+               <ul>
+                  <li><a href="">درباره ما</a></li>
+                  <li><a href="">بلاگ</a></li>
+                  <li><a href="">تماس با ما</a></li>
+                  <li><a href="">معلم شوید</a></li>
+               </ul>
+            </div>
+         </div>
+       </div>
+          <div class="col-6 col-md-2">
+         <div class="footer-menu">
+            <h4>شرکت</h4>
+            <div class="footer-content-menu">
+               <ul>
+                  <li><a href="">درباره ما</a></li>
+                  <li><a href="">بلاگ</a></li>
+                  <li><a href="">تماس با ما</a></li>
+                  <li><a href="">معلم شوید</a></li>
+               </ul>
+            </div>
+         </div>
+       </div>
+
+          <div class="col-6 col-md-2">
+         <div class="footer-menu">
+            <h4>شرکت</h4>
+            <div class="footer-content-menu">
+               <ul>
+                  <li><a href="">درباره ما</a></li>
+                  <li><a href="">بلاگ</a></li>
+                  <li><a href="">تماس با ما</a></li>
+                  <li><a href="">معلم شوید</a></li>
+               </ul>
+            </div>
+         </div>
+       </div>
+
+          <div class="col-6 col-md-2">
+         <div class="footer-menu">
+            <h4>شرکت</h4>
+            <div class="footer-content-menu">
+               <ul>
+                  <li><a href="">درباره ما</a></li>
+                  <li><a href="">بلاگ</a></li>
+                  <li><a href="">تماس با ما</a></li>
+                  <li><a href="">معلم شوید</a></li>
+               </ul>
+            </div>
+         </div>
+       </div>
+       <hr>
+       <p  class="text-center">WEBDESIGN WITH JAVAD ATTAR 1404 </p>
+    </div>
+  </div>
+
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   <!--    links scripts js   -->
+
+   <script src="./js/jquery.js"></script>
+   <script src="./js/bootstrap.min.js"></script>
+
+   <script src="./js/owl.carousel.min.js"></script>
+   <script src="./js/stiky.min.js"></script>
+   <script src="https://kit.fontawesome.com/98cef8fa0c.js" crossorigin="anonymous"></script>
+   <script src="./js/index.js"></script>
+   <script>
+      $(function () {
+         const playerTrack = $("#player-track");
+         const bgArtwork = $("#player-bg-artwork");
+         const albumName = $("#album-name");
+         const trackName = $("#track-name");
+         const albumArt = $("#album-art");
+         const sArea = $("#seek-bar-container");
+         const seekBar = $("#seek-bar");
+         const trackTime = $("#track-time");
+         const seekTime = $("#seek-time");
+         const sHover = $("#s-hover");
+         const playPauseButton = $("#play-pause-button");
+         const tProgress = $("#current-time");
+         const tTime = $("#track-length");
+         const playPreviousTrackButton = $("#play-previous");
+         const playNextTrackButton = $("#play-next");
+         const albums = [
+            "Me & You",
+            "Dawn",
+            "Electro Boy",
+            "Home",
+            "Proxy (Original Mix)"
+         ];
+         const trackNames = [
+            "Alex Skrindo - Me & You",
+            "Skylike - Dawn",
+            "Kaaze - Electro Boy",
+            "Jordan Schor - Home",
+            "Martin Garrix - Proxy"
+         ];
+         const albumArtworks = ["_1", "_2", "_3", "_4", "_5"];
+         const trackUrl = [
+            "https://singhimalaya.github.io/Codepen/assets/music/1.mp3",
+            "https://singhimalaya.github.io/Codepen/assets/music/2.mp3",
+            "https://singhimalaya.github.io/Codepen/assets/music/3.mp3",
+            "https://singhimalaya.github.io/Codepen/assets/music/4.mp3",
+            "https://singhimalaya.github.io/Codepen/assets/music/5.mp3"
+         ];
+
+         let bgArtworkUrl,
+            i = playPauseButton.find("i"),
+            seekT,
+            seekLoc,
+            seekBarPos,
+            cM,
+            ctMinutes,
+            ctSeconds,
+            curMinutes,
+            curSeconds,
+            durMinutes,
+            durSeconds,
+            playProgress,
+            bTime,
+            nTime = 0,
+            buffInterval = null,
+            tFlag = false,
+            currIndex = -1;
+
+         function playPause() {
+            setTimeout(function () {
+               if (audio.paused) {
+                  playerTrack.addClass("active");
+                  albumArt.addClass("active");
+                  checkBuffering();
+                  i.attr("class", "fas fa-pause");
+                  audio.play();
+               } else {
+                  playerTrack.removeClass("active");
+                  albumArt.removeClass("active");
+                  clearInterval(buffInterval);
+                  albumArt.removeClass("buffering");
+                  i.attr("class", "fas fa-play");
+                  audio.pause();
+               }
+            }, 300);
+         }
+
+         function showHover(event) {
+            seekBarPos = sArea.offset();
+            seekT = event.clientX - seekBarPos.left;
+            seekLoc = audio.duration * (seekT / sArea.outerWidth());
+
+            sHover.width(seekT);
+
+            cM = seekLoc / 60;
+
+            ctMinutes = Math.floor(cM);
+            ctSeconds = Math.floor(seekLoc - ctMinutes * 60);
+
+            if (ctMinutes < 0 || ctSeconds < 0) return;
+
+            if (ctMinutes < 0 || ctSeconds < 0) return;
+
+            if (ctMinutes < 10) ctMinutes = "0" + ctMinutes;
+            if (ctSeconds < 10) ctSeconds = "0" + ctSeconds;
+
+            if (isNaN(ctMinutes) || isNaN(ctSeconds)) seekTime.text("--:--");
+            else seekTime.text(ctMinutes + ":" + ctSeconds);
+
+            seekTime.css({ left: seekT, "margin-left": "-21px" }).fadeIn(0);
+         }
+
+         function hideHover() {
+            sHover.width(0);
+            seekTime
+               .text("00:00")
+               .css({ left: "0px", "margin-left": "0px" })
+               .fadeOut(0);
+         }
+
+         function playFromClickedPos() {
+            audio.currentTime = seekLoc;
+            seekBar.width(seekT);
+            hideHover();
+         }
+
+         function updateCurrTime() {
+            nTime = new Date();
+            nTime = nTime.getTime();
+
+            if (!tFlag) {
+               tFlag = true;
+               trackTime.addClass("active");
+            }
+
+            curMinutes = Math.floor(audio.currentTime / 60);
+            curSeconds = Math.floor(audio.currentTime - curMinutes * 60);
+
+            durMinutes = Math.floor(audio.duration / 60);
+            durSeconds = Math.floor(audio.duration - durMinutes * 60);
+
+            playProgress = (audio.currentTime / audio.duration) * 100;
+
+            if (curMinutes < 10) curMinutes = "0" + curMinutes;
+            if (curSeconds < 10) curSeconds = "0" + curSeconds;
+
+            if (durMinutes < 10) durMinutes = "0" + durMinutes;
+            if (durSeconds < 10) durSeconds = "0" + durSeconds;
+
+            if (isNaN(curMinutes) || isNaN(curSeconds)) tProgress.text("00:00");
+            else tProgress.text(curMinutes + ":" + curSeconds);
+
+            if (isNaN(durMinutes) || isNaN(durSeconds)) tTime.text("00:00");
+            else tTime.text(durMinutes + ":" + durSeconds);
+
+            if (
+               isNaN(curMinutes) ||
+               isNaN(curSeconds) ||
+               isNaN(durMinutes) ||
+               isNaN(durSeconds)
+            )
+               trackTime.removeClass("active");
+            else trackTime.addClass("active");
+
+            seekBar.width(playProgress + "%");
+
+            if (playProgress == 100) {
+               i.attr("class", "fa fa-play");
+               seekBar.width(0);
+               tProgress.text("00:00");
+               albumArt.removeClass("buffering").removeClass("active");
+               clearInterval(buffInterval);
+            }
+         }
+
+         function checkBuffering() {
+            clearInterval(buffInterval);
+            buffInterval = setInterval(function () {
+               if (nTime == 0 || bTime - nTime > 1000) albumArt.addClass("buffering");
+               else albumArt.removeClass("buffering");
+
+               bTime = new Date();
+               bTime = bTime.getTime();
+            }, 100);
+         }
+
+         function selectTrack(flag) {
+            if (flag == 0 || flag == 1) ++currIndex;
+            else --currIndex;
+
+            if (currIndex > -1 && currIndex < albumArtworks.length) {
+               if (flag == 0) i.attr("class", "fa fa-play");
+               else {
+                  albumArt.removeClass("buffering");
+                  i.attr("class", "fa fa-pause");
+               }
+
+               seekBar.width(0);
+               trackTime.removeClass("active");
+               tProgress.text("00:00");
+               tTime.text("00:00");
+
+               currAlbum = albums[currIndex];
+               currTrackName = trackNames[currIndex];
+               currArtwork = albumArtworks[currIndex];
+
+               audio.src = trackUrl[currIndex];
+
+               nTime = 0;
+               bTime = new Date();
+               bTime = bTime.getTime();
+
+               if (flag != 0) {
+                  audio.play();
+                  playerTrack.addClass("active");
+                  albumArt.addClass("active");
+
+                  clearInterval(buffInterval);
+                  checkBuffering();
+               }
+
+               albumName.text(currAlbum);
+               trackName.text(currTrackName);
+               albumArt.find("img.active").removeClass("active");
+               $("#" + currArtwork).addClass("active");
+
+               bgArtworkUrl = $("#" + currArtwork).attr("src");
+
+               bgArtwork.css({ "background-image": "url(" + bgArtworkUrl + ")" });
+            } else {
+               if (flag == 0 || flag == 1) --currIndex;
+               else ++currIndex;
+            }
+         }
+
+         function initPlayer() {
+            audio = new Audio();
+
+            selectTrack(0);
+
+            audio.loop = false;
+
+            playPauseButton.on("click", playPause);
+
+            sArea.mousemove(function (event) {
+               showHover(event);
+            });
+
+            sArea.mouseout(hideHover);
+
+            sArea.on("click", playFromClickedPos);
+
+            $(audio).on("timeupdate", updateCurrTime);
+
+            playPreviousTrackButton.on("click", function () {
+               selectTrack(-1);
+            });
+            playNextTrackButton.on("click", function () {
+               selectTrack(1);
+            });
+         }
+
+         initPlayer();
+      });
+
+
+
+
+   </script>
+</body>
+
+</html>
